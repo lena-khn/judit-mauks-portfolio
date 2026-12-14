@@ -1,0 +1,7 @@
+media/img/spread.webp
+media/video/*-thumb.webp
+.vercel
+.env
+.env.*
+node_modules
+scripts

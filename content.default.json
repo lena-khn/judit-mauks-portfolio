@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "contact": {
+    "email": "juditmauks@gmail.com",
+    "instagram": "judit.mauks",
+    "location": "Cluj-Napoca, Romania"
+  },
+  "texts": {
+    "heroTagline": "UGC creator · model · aspiring actress — Cluj-Napoca, Romania",
+    "bandRole": "[ UGC creator & model ]",
+    "bandIntro": "**I’M JUDIT** — I create UGC videos for brands, apps and startups in the healthy lifestyle, student life, fashion and beauty niches, primarily for Instagram. In my scripts I focus on authenticity and storytelling, because that’s what people relate to.",
+    "bandMore": "I’m a high school student from Cluj-Napoca, Romania, and I can create videos in English, Hungarian and Romanian. I use proven viral video structures and storytelling techniques to create content that feels natural while keeping viewers engaged.",
+    "aboutLead": "I focus on authenticity and storytelling that connects with the viewer.",
+    "aboutP1": "I’m a 16-year-old high school student from Romania, creating UGC videos in English, Hungarian and Romanian. I use proven viral video structures and storytelling techniques to make content that feels natural while keeping viewers engaged.",
+    "aboutP2": "I have modelling experience and I’d love to take it further — acting is the dream I’m working towards. I’m open to opportunities beyond my main niches.",
+    "aboutNiches": "Healthy lifestyle, student life, fashion and beauty. Made for Instagram, told in three languages.",
+    "worksLine": "Short-form UGC for brands, apps and startups.\nEvery piece plays with sound.",
+    "processNote": "This is just a general structure. It can be changed or modified. Brands will see the final script before filming.",
+    "servicesPrice": "Custom campaign pricing available based on deliverables and usage."
+  },
+  "steps": [
+    { "name": "Understanding", "text": "The first thing I do is to understand the brand and the product. I find the pain point it solves, using myself as the customer.", "aside": "" },
+    { "name": "Research", "text": "I research the competitors’ or other similar companies’ top performing videos and study why they worked.", "aside": "I’m studying: hooks · topic / pain point · format · editing style · cta (call to action)" },
+    { "name": "Scripting", "text": "In my scripts I focus on authenticity and storytelling, because that’s what people relate to. They combine the viral elements I found, the brief sent by the brand and my own ideas.", "aside": "" },
+    { "name": "Filming", "text": "Once the brand approves the script, I start filming. I can add visuals and b-rolls demonstrating the product.", "aside": "" },
+    { "name": "Sending", "text": "When I’m ready, I send it to the brand ready to post.", "aside": "1 free revision per video" }
+  ],
+  "services": [
+    { "name": "Short-form UGC videos", "note": "" },
+    { "name": "Voiceovers", "note": "included in videos" },
+    { "name": "B-rolls", "note": "included in videos or additional" }
+  ],
+  "photos": {
+    "hero":   { "src": "media/img/hero.webp",      "alt": "Judit Mauks looking up towards the sun, trees behind her" },
+    "about1": { "src": "media/img/spread-sm.webp", "alt": "Judit in an orchard, arms open, wearing a long dark coat" },
+    "about2": { "src": "media/img/seated-sm.webp", "alt": "Judit seated on a tree stump in a green field" },
+    "about3": { "src": "media/img/portrait.webp",  "alt": "Close portrait of Judit in soft daylight" },
+    "cutout": { "src": "media/img/cutout.webp",    "alt": "Judit Mauks in a navy top and long navy skirt" }
+  },
+  "videos": [
+    { "client": "Gerovital",  "title": "Skincare UGC",           "detail": "Gerovital",             "duration": "0:18", "video": "media/video/gerovital.mp4",      "poster": "media/video/gerovital-poster.webp" },
+    { "client": "Noura",      "title": "Students might relate",  "detail": "Noura · study startup", "duration": "0:48", "video": "media/video/noura-students.mp4", "poster": "media/video/noura-students-poster.webp" },
+    { "client": "Noura",      "title": "Learning with ChatGPT",  "detail": "Noura · study startup", "duration": "0:33", "video": "media/video/noura-chatgpt.mp4",  "poster": "media/video/noura-chatgpt-poster.webp" },
+    { "client": "UGC Games",  "title": "UGC for a notebook",     "detail": "Made at the UGC Games", "duration": "0:45", "video": "media/video/notebook.mp4",       "poster": "media/video/notebook-poster.webp" },
+    { "client": "UGC World",  "title": "For the community",      "detail": "UGC World community",   "duration": "1:49", "video": "media/video/community.mp4",      "poster": "media/video/community-poster.webp" },
+    { "client": "Personal",   "title": "My story",               "detail": "Personal",              "duration": "2:12", "video": "media/video/story.mp4",          "poster": "media/video/story-poster.webp" }
+  ]
+}

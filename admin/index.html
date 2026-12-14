@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Judit Mauks</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#C1DBE8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%235B8BAA'%3E%3Cellipse rx='17' ry='23' cy='-21'/%3E%3Cellipse rx='17' ry='23' cy='-21' transform='rotate(72)'/%3E%3Cellipse rx='17' ry='23' cy='-21' transform='rotate(144)'/%3E%3Cellipse rx='17' ry='23' cy='-21' transform='rotate(216)'/%3E%3Cellipse rx='17' ry='23' cy='-21' transform='rotate(288)'/%3E%3Ccircle r='16'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ===== Sign in ===== -->
+  <main class="login" id="login" hidden>
+    <form class="login__card" id="loginForm">
+      <p class="eyebrow">Judit Mauks</p>
+      <h1 class="login__title">Admin</h1>
+      <label class="field">
+        <span class="field__label">Password</span>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </label>
+      <label class="showpw"><input type="checkbox" data-show="#password"> Show password</label>
+      <button class="btn btn--primary" type="submit">Sign in</button>
+      <p class="login__error" id="loginError" role="alert"></p>
+      <p class="login__help">Forgot your password? Ask for a new setup link.</p>
+    </form>
+  </main>
+
+  <!-- ===== First-time setup (opened from a one-time setup link) ===== -->
+  <main class="login" id="setup" hidden>
+    <form class="login__card" id="setupForm">
+      <p class="eyebrow">Judit Mauks</p>
+      <h1 class="login__title">Welcome</h1>
+      <p class="login__lead">Create the password you’ll use to edit your site. Use at least 10 characters. A short sentence works well.</p>
+      <label class="field">
+        <span class="field__label">New password</span>
+        <input type="password" id="setupPass" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="field">
+        <span class="field__label">Type it again</span>
+        <input type="password" id="setupPass2" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="showpw"><input type="checkbox" data-show="#setupPass,#setupPass2"> Show password</label>
+      <button class="btn btn--primary" type="submit">Create password</button>
+      <p class="login__error" id="setupError" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ===== Editor ===== -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <p class="top__brand"><b>Judit Mauks</b> <span>Admin</span></p>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="videos">Videos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="texts">Texts</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="photos">Photos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="contact">Contact</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="account">Password</button>
+      </nav>
+      <div class="top__links">
+        <a href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="linkbtn" id="signOut" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="panels">
+      <section class="panel" data-panel="videos">
+        <div class="panel__head">
+          <div>
+            <h2>Videos</h2>
+            <p class="hint">These show in “Highlighted works” and the sliding strip, in this order. Click a cover to preview.</p>
+          </div>
+          <label class="btn btn--primary">
+            + Add video
+            <input type="file" accept="video/mp4,video/quicktime,video/webm" id="addVideo" hidden>
+          </label>
+        </div>
+        <ol class="videos" id="videos"></ol>
+      </section>
+
+      <section class="panel" data-panel="texts" hidden>
+        <div class="panel__head"><div><h2>Texts</h2><p class="hint">Write <b>**word**</b> to make it bold. Press Enter for a new line.</p></div></div>
+        <div id="texts"></div>
+      </section>
+
+      <section class="panel" data-panel="photos" hidden>
+        <div class="panel__head"><div><h2>Photos</h2><p class="hint">Photos are resized automatically. For the cutout, use a PNG or WebP with a transparent background.</p></div></div>
+        <div class="photos" id="photos"></div>
+      </section>
+
+      <section class="panel" data-panel="contact" hidden>
+        <div class="panel__head"><div><h2>Contact</h2><p class="hint">Used for the email buttons, Instagram links and location on the site.</p></div></div>
+        <div class="grid2" id="contact"></div>
+      </section>
+
+      <section class="panel" data-panel="account" hidden>
+        <div class="panel__head"><div><h2>Password</h2><p class="hint">Changing it signs you out on every other phone or computer.</p></div></div>
+        <form class="group account" id="passForm">
+          <label class="field"><span class="field__label">Current password</span><input type="password" id="curPass" autocomplete="current-password" required></label>
+          <label class="field"><span class="field__label">New password (at least 10 characters)</span><input type="password" id="newPass" autocomplete="new-password" minlength="10" required></label>
+          <label class="field"><span class="field__label">Type the new one again</span><input type="password" id="newPass2" autocomplete="new-password" minlength="10" required></label>
+          <label class="showpw"><input type="checkbox" data-show="#curPass,#newPass,#newPass2"> Show passwords</label>
+          <div><button class="btn btn--primary" type="submit">Change password</button></div>
+          <p class="login__error" id="passError" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="savebar">
+      <p class="savebar__status" id="status" aria-live="polite">Loading…</p>
+      <div class="savebar__actions">
+        <button class="btn" id="discard" type="button" disabled>Discard changes</button>
+        <button class="btn btn--primary" id="save" type="button" disabled>Save &amp; publish</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
