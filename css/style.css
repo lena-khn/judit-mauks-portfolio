@@ -450,6 +450,7 @@ body.is-loading { overflow: hidden; }
   padding: clamp(3rem, 7vw, 6.5rem) var(--gutter) clamp(3.5rem, 8vw, 7rem);
   background: #fff; position: relative; overflow: hidden;
 }
+.feedback[hidden] { display: none; } /* stays hidden until there is feedback */
 .feedback__head { grid-column: 1 / 6; display: grid; gap: clamp(1.2rem, 2.4vw, 2rem); align-content: start; }
 .feedback__title {
   font-weight: 500; text-transform: uppercase; color: var(--blue-deep);
