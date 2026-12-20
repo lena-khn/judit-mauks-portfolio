@@ -213,7 +213,10 @@ const renderTexts = () => {
             <button class="btn btn--small btn--danger" type="button" data-svc-remove="${i}" aria-label="Remove service ${i + 1}">✕</button></div>
         </div>`).join('')}
       <div><button class="btn btn--small" type="button" id="addService">+ Add service</button></div>
-      ${t('servicesPrice', 'Pricing line')}</div>`;
+      ${t('servicesPrice', 'Pricing line')}</div>
+    <div class="group"><h3>Feedback section</h3>
+      ${t('feedbackTitle', 'Title', false)}${t('feedbackSub', 'Line under the title')}
+      <p class="hint" style="margin:0">The feedback itself is added in the <b>Feedback</b> tab.</p></div>`;
 };
 $('#texts').addEventListener('click', (e) => {
   if (e.target.id === 'addService') { content.services.push({ name: '', note: '' }); }
@@ -255,6 +258,43 @@ $('#photos').addEventListener('change', async (e) => {
   renderPhotos(); refreshStatus();
 });
 
+/* ---------- Feedback ---------- */
+const renderFeedback = () => {
+  const list = content.feedback;
+  $('#feedbackList').innerHTML = list.map((f, i) => `
+    <li class="vcard vcard--text" data-i="${i}">
+      <span class="vcard__n">${two(i + 1)}</span>
+      <div class="vcard__fields vcard__fields--one">
+        ${input(`feedback.${i}.quote`, 'What they said', { area: true, placeholder: 'Paste their message here' })}
+        <div class="grid2">
+          ${input(`feedback.${i}.name`, 'Name', { placeholder: 'Their name' })}
+          ${input(`feedback.${i}.role`, 'Brand / role', { placeholder: 'e.g. Marketing lead, brand name' })}
+        </div>
+      </div>
+      <div class="vcard__side">
+        <div class="vcard__move">
+          <button class="btn btn--small" type="button" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+          <button class="btn btn--small" type="button" data-act="down" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+        </div>
+        <button class="btn btn--small btn--danger" type="button" data-act="remove">Remove</button>
+      </div>
+    </li>`).join('') || '<li class="hint">No feedback yet. The section is hidden on your site until you add some.</li>';
+};
+$('#addFeedback').addEventListener('click', () => {
+  content.feedback.push({ quote: '', name: '', role: '' });
+  renderFeedback(); refreshStatus();
+  const last = $$('#feedbackList textarea').pop(); if (last) last.focus();
+});
+$('#feedbackList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-act]'); const li = e.target.closest('.vcard');
+  if (!btn || !li) return;
+  const i = Number(li.dataset.i); const f = content.feedback;
+  if (btn.dataset.act === 'up' && i > 0) [f[i - 1], f[i]] = [f[i], f[i - 1]];
+  if (btn.dataset.act === 'down' && i < f.length - 1) [f[i + 1], f[i]] = [f[i], f[i + 1]];
+  if (btn.dataset.act === 'remove') { if (!confirm('Remove this feedback from the site?')) return; f.splice(i, 1); }
+  renderFeedback(); refreshStatus();
+});
+
 /* ---------- Contact ---------- */
 const renderContact = () => {
   $('#contact').innerHTML = `
@@ -270,11 +310,12 @@ $$('.tab').forEach((tab) => tab.addEventListener('click', () => {
   window.scrollTo(0, 0);
 }));
 
-const renderAll = () => { renderVideos(); renderTexts(); renderPhotos(); renderContact(); refreshStatus(); };
+const renderAll = () => { renderVideos(); renderTexts(); renderPhotos(); renderFeedback(); renderContact(); refreshStatus(); };
 
 /* ---------- save / discard ---------- */
 $('#save').addEventListener('click', async () => {
   // light checks before publishing
+  content.feedback = content.feedback.filter((f) => String(f.quote || '').trim() || f.name || f.role);
   const bad = content.videos.find((v) => !v.video);
   if (bad) return toast('A video is still uploading or failed. Remove it or wait.');
   if (content.contact.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.contact.email)) return toast('Please check the email address.');
@@ -355,7 +396,7 @@ const start = async () => {
   const def = await (await fetch('/content.default.json', { cache: 'no-store' })).json();
   for (const k of ['contact', 'texts', 'photos']) content[k] = { ...def[k], ...(content[k] || {}) };
   for (const k of Object.keys(def.photos)) content.photos[k] = { ...def.photos[k], ...(content.photos[k] || {}) };
-  for (const k of ['steps', 'services', 'videos']) if (!Array.isArray(content[k])) content[k] = def[k];
+  for (const k of ['steps', 'services', 'videos', 'feedback']) if (!Array.isArray(content[k])) content[k] = def[k];
   savedJSON = JSON.stringify(content);
   $('#app').hidden = false;
   renderAll();

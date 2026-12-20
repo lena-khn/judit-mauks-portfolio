@@ -183,6 +183,24 @@
 
 
     <!-- ============ POLKA-DOT BAND ============ -->
+    <!-- ============ FEEDBACK (filled from the admin; hidden until there is some) ============ -->
+    <section class="feedback" id="feedback" aria-labelledby="feedback-title" data-watch hidden>
+      <div class="feedback__head">
+        <h2 class="feedback__title reveal split" id="feedback-title" data-c="feedbackTitle">Feedback</h2>
+        <p class="feedback__sub reveal" data-c="feedbackSub">What brands say<br>about working with me</p>
+        <div class="feedback__nav reveal">
+          <button class="feedback__btn" type="button" data-fb="prev" aria-label="Previous feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="feedback__count" aria-live="polite"><span class="feedback__now">01</span> / <span class="feedback__all">01</span></p>
+          <button class="feedback__btn" type="button" data-fb="next" aria-label="Next feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="feedback__bar reveal" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="feedback__body reveal">
+        <svg class="feedback__mark" viewBox="0 0 120 90" aria-hidden="true"><path d="M50 4C25 10 6 30 6 58c0 17 10 28 24 28 13 0 22-9 22-21 0-12-8-20-19-21 2-12 11-22 21-27zM112 4C87 10 68 30 68 58c0 17 10 28 24 28 13 0 22-9 22-21 0-12-8-20-19-21 2-12 11-22 21-27z"/></svg>
+        <div class="feedback__quotes"></div>
+      </div>
+    </section>
+
     <div class="closeup" data-tone="blue" aria-hidden="true"><div class="closeup__img"></div></div>
 
     <!-- ============ REEL STRIP ============ -->

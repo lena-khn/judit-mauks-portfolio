@@ -58,6 +58,7 @@
         <button class="tab" role="tab" aria-selected="true" data-tab="videos">Videos</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="texts">Texts</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="photos">Photos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="feedback">Feedback</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="contact">Contact</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="account">Password</button>
       </nav>
@@ -90,6 +91,17 @@
       <section class="panel" data-panel="photos" hidden>
         <div class="panel__head"><div><h2>Photos</h2><p class="hint">Photos are resized automatically. For the cutout, use a PNG or WebP with a transparent background.</p></div></div>
         <div class="photos" id="photos"></div>
+      </section>
+
+      <section class="panel" data-panel="feedback" hidden>
+        <div class="panel__head">
+          <div>
+            <h2>Feedback</h2>
+            <p class="hint">Kind words from brands you’ve worked with. They show in a “Feedback” section near the bottom of your site, in this order. The section stays hidden until you add one. Write <b>**word**</b> to make it bold.</p>
+          </div>
+          <button class="btn btn--primary" type="button" id="addFeedback">+ Add feedback</button>
+        </div>
+        <ol class="videos" id="feedbackList"></ol>
       </section>
 
       <section class="panel" data-panel="contact" hidden>

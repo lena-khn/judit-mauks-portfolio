@@ -125,3 +125,8 @@ textarea { resize: vertical; min-height: 3.2rem; field-sizing: content; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 700px) { .top { position: static; } }
+
+/* feedback cards: number, fields, actions */
+.vcard--text { grid-template-columns: 2rem 1fr auto; }
+.vcard__fields--one { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .vcard--text { grid-template-columns: 1fr; } }

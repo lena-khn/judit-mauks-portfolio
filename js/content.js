@@ -66,6 +66,21 @@
         .map((s) => `${esc(s.name)}${s.note ? ` <em>(${esc(s.note)})</em>` : ''}`).join('<br>');
     }
 
+    // feedback: hidden until there is at least one quote
+    if (Array.isArray(c.feedback)) {
+      const items = c.feedback.filter((f) => f && String(f.quote || '').trim());
+      const sec = $('#feedback');
+      const box = $('.feedback__quotes');
+      if (sec && box) {
+        box.innerHTML = items.map((f, i) => `
+          <figure class="feedback__item${i === 0 ? ' is-active' : ''}" id="fb-${i + 1}" aria-hidden="${i === 0 ? 'false' : 'true'}">
+            <blockquote class="feedback__quote"><p>${fmt(f.quote)}</p></blockquote>
+            ${f.name || f.role ? `<figcaption class="feedback__who">${f.name ? `<span class="feedback__name">${esc(f.name)}</span>` : ''}${f.role ? `<span class="feedback__role">${esc(f.role)}</span>` : ''}</figcaption>` : ''}
+          </figure>`).join('');
+        sec.hidden = items.length === 0;
+      }
+    }
+
     // videos: works list + sliding reel + player data
     if (Array.isArray(c.videos)) {
       const vids = c.videos.filter((v) => v && safeUrl(v.video));

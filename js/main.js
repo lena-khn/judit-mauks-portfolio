@@ -284,4 +284,38 @@
     window.addEventListener('mousedown', () => cur.classList.add('is-down'));
     window.addEventListener('mouseup', () => cur.classList.remove('is-down'));
   }
+
+  /* ---------- Feedback slider ---------- */
+  const fb = $('#feedback');
+  const fbItems = fb ? $$('.feedback__item', fb) : [];
+  if (fb && !fb.hidden && fbItems.length) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const now = $('.feedback__now', fb);
+    $('.feedback__all', fb).textContent = pad(fbItems.length);
+    fb.classList.toggle('is-single', fbItems.length < 2);
+    let cur = 0; let timer = 0; let visible = false; let held = false;
+    const DUR = 8000;
+    const restartBar = () => { fb.classList.remove('is-playing'); void fb.offsetWidth; if (visible && !held && !reduced && fbItems.length > 1) fb.classList.add('is-playing'); };
+    const showFb = (n) => {
+      cur = (n + fbItems.length) % fbItems.length;
+      fbItems.forEach((el, i) => { el.classList.toggle('is-active', i === cur); el.setAttribute('aria-hidden', String(i !== cur)); });
+      now.textContent = pad(cur + 1);
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer); restartBar();
+      if (visible && !held && !reduced && fbItems.length > 1) timer = setTimeout(() => showFb(cur + 1), DUR);
+    };
+    $$('[data-fb]', fb).forEach((b) => b.addEventListener('click', () => showFb(cur + (b.dataset.fb === 'next' ? 1 : -1))));
+    fb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') showFb(cur + 1);
+      if (e.key === 'ArrowLeft') showFb(cur - 1);
+    });
+    const body = $('.feedback__body', fb);
+    body.addEventListener('mouseenter', () => { held = true; schedule(); });
+    body.addEventListener('mouseleave', () => { held = false; schedule(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(fb);
+    }
+  }
 });
